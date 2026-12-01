@@ -1,0 +1,23 @@
+id = "rdp"
+command = "helm-rdp.exe"
+name = "Remote Desktop"
+version = "0.1.0"
+description = "Lists Remote Desktop connections in a group's flyout: .rdp files open in mstsc, .ps1 scripts run hidden in PowerShell."
+icon = "C:\\Windows\\System32\\mstsc.exe"
+instances = "single"
+default_group = "work"
+
+[[default_instance]]
+id = "rdp"
+name = "Remote Desktop"
+
+[[instance_fields]]
+key = "scripts"
+label = "Connections"
+help = "Only connections whose file exists are listed; with none the launcher is hidden."
+type = "list"
+default = []
+columns = [
+    { key = "name", label = "Name" },
+    { key = "path", label = "File", kind = "file", filters = ["Connections|*.rdp;*.ps1"] },
+]

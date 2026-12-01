@@ -1,0 +1,19 @@
+[package]
+name = "rdp"
+version = "0.1.0"
+description = "Helm plugin: Remote Desktop connection launcher"
+license = "GPL-3.0-only"
+edition = "2024"
+
+[[bin]]
+name = "helm-rdp"
+path = "src/main.rs"
+
+[dependencies]
+helm-plugin-sdk = { path = "../../sdk/helm-plugin-sdk" }
+
+# Built on its own inside helm-taskbar\plugins\<id>, not as part of the taskbar workspace.
+[workspace]
+
+[profile.release]
+strip = true
